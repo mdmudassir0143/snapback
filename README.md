@@ -15,13 +15,30 @@ Solvers are repaid seconds after they fill, not 16 minutes to 2 hours later.
 [![Chains](https://img.shields.io/badge/chains-Base%20Sepolia%20%C2%B7%20Unichain%20Sepolia-1f2937?style=flat-square)](#run-on-the-testnets)
 [![Buildathon](https://img.shields.io/badge/Reactive%20Omni%20Buildathon-Every%20Second%20Counts-3fb984?style=flat-square)](https://dorahacks.io)
 
-[How it works](#how-it-works) &nbsp;·&nbsp; [Trust model](#trust-model) &nbsp;·&nbsp; [Run it](#quick-start) &nbsp;·&nbsp; [Spec](docs/SPEC.md)
+[**Demo video**](#demo) &nbsp;·&nbsp; [How it works](#how-it-works) &nbsp;·&nbsp; [Trust model](#trust-model) &nbsp;·&nbsp; [Run it](#quick-start) &nbsp;·&nbsp; [Spec](docs/SPEC.md)
 
 <br>
 
 <img src="docs/media/hero.png" alt="Snapback landing page: the latest settlement replayed step by step, from order opened to solver paid" width="100%">
 
 </div>
+
+## Demo
+
+<p align="center">
+  <a href="https://cdn.jsdelivr.net/gh/mdmudassir0143/snapback@87cb19d/docs/demo/snapback-demo.mp4">
+    <img src="docs/media/hero.png" alt="Play the Snapback demo video" width="80%">
+  </a>
+  <br>
+  <a href="https://cdn.jsdelivr.net/gh/mdmudassir0143/snapback@87cb19d/docs/demo/snapback-demo.mp4"><b>▶ Watch the demo (3 min 41 s)</b></a>
+</p>
+
+It walks through the site, then sends a real order in the app and follows it until the solver is paid. Narration uses
+[Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), an open-source (Apache-2.0) voice. The video file is also in
+the repo at [`docs/demo/snapback-demo.mp4`](docs/demo/snapback-demo.mp4).
+
+> The demo was recorded on the local three-chain devnet (`make demo`), with Reactive Network emulated. The same contracts
+> and scripts deploy to Base Sepolia, Unichain Sepolia and Reactive Lasna.
 
 ## Why
 
