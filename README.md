@@ -15,7 +15,7 @@ Solvers are repaid seconds after they fill, not 16 minutes to 2 hours later.
 [![Chains](https://img.shields.io/badge/chains-Base%20Sepolia%20%C2%B7%20Unichain%20Sepolia-1f2937?style=flat-square)](#run-on-the-testnets)
 [![Buildathon](https://img.shields.io/badge/Reactive%20Omni%20Buildathon-Every%20Second%20Counts-3fb984?style=flat-square)](https://dorahacks.io)
 
-[**Demo video**](#demo) &nbsp;·&nbsp; [How it works](#how-it-works) &nbsp;·&nbsp; [Trust model](#trust-model) &nbsp;·&nbsp; [Run it](#quick-start) &nbsp;·&nbsp; [Spec](docs/SPEC.md)
+[**Demo video**](#demo) &nbsp;·&nbsp; [Live on testnet](#live-on-testnet) &nbsp;·&nbsp; [How it works](#how-it-works) &nbsp;·&nbsp; [Trust model](#trust-model) &nbsp;·&nbsp; [Run it](#quick-start) &nbsp;·&nbsp; [Spec](docs/SPEC.md)
 
 <br>
 
@@ -38,7 +38,7 @@ It walks through the site, then sends a real order in the app and follows it unt
 the repo at [`docs/demo/snapback-demo.mp4`](docs/demo/snapback-demo.mp4).
 
 > The demo was recorded on the local three-chain devnet (`make demo`), with Reactive Network emulated. The same contracts
-> and scripts deploy to Base Sepolia, Unichain Sepolia and Reactive Lasna.
+> are now [live on Base Sepolia, Unichain Sepolia and Reactive Lasna](#live-on-testnet).
 
 ## Why
 
@@ -47,13 +47,43 @@ chain to accept proof of that fill before the escrow repays it. Until then the c
 
 | Settlement | Fill → solver repaid | Source |
 |---|---|---|
-| **Snapback, fast** | **~3 s** | local devnet, emulated Reactive ([report](#latency)) |
-| Snapback, safe | ~2 min (the safety window) | local devnet, emulated Reactive |
+| **Snapback, fast** | **1–2 s** to attestation, 7–10 s to paid | live testnets with Reactive Lasna ([transactions](#live-on-testnet)) |
+| Snapback, safe | ~2 min (the safety window) | by design; fills larger than the solver's bond |
 | deBridge | ~16 min | mainnet median |
 | Mayan | ~21 min | mainnet median |
 | Across | ~2 h | mainnet median |
 
 Repaid in seconds, the same dollar of solver capital fills again and again instead of sitting idle.
+
+## Live on testnet
+
+Deployed on **Reactive Lasna** (5318007), **Base Sepolia** (84532) and **Unichain Sepolia** (1301). Every Snapback
+contract is verified on Sourcify.
+
+| Contract | Reactive Lasna | Base Sepolia | Unichain Sepolia |
+|---|---|---|---|
+| `SnapbackReactive` | [`0xd9c0…Eee1`](https://lasna.reactscan.net/address/0xd9c08df53Bd1Bfc9752f374e427E4371ec77Eee1) | | |
+| `SnapbackOracle` | | [`0xBCea…2277`](https://sepolia.basescan.org/address/0xBCea1C6Afac4FaA0Bf68213bBEf5Ef6A84562277) | [`0x7CE1…E6Cb`](https://sepolia.uniscan.xyz/address/0x7CE1DBFf2063fD0Cb250eCCF98fB03Fcd254E6Cb) |
+| `SolverBondVault` | | [`0xA679…2967`](https://sepolia.basescan.org/address/0xA679c6620475032d08626c81E2000fc782722967) | [`0xBCea…2277`](https://sepolia.uniscan.xyz/address/0xBCea1C6Afac4FaA0Bf68213bBEf5Ef6A84562277) |
+| OIF `InputSettlerEscrow` | | [`0x1CC9…d0a8`](https://sepolia.basescan.org/address/0x1CC9260E285C2C8AC8D2E7102F3978056Ec1d0a8) (canonical) | [`0xac64…FAd9`](https://sepolia.uniscan.xyz/address/0xac642dA46DF587e4635309eb52F590EbFb71FAd9) |
+| OIF `OutputSettlerSimple` | | [`0x5260…2e10`](https://sepolia.basescan.org/address/0x52602D7cc3D833F5d28ee6D01C7F82C9b2322e10) (canonical) | [`0xd9c0…Eee1`](https://sepolia.uniscan.xyz/address/0xd9c08df53Bd1Bfc9752f374e427E4371ec77Eee1) |
+| tUSD (test token) | | [`0xac64…FAd9`](https://sepolia.basescan.org/address/0xac642dA46DF587e4635309eb52F590EbFb71FAd9) | [`0xA679…2967`](https://sepolia.uniscan.xyz/address/0xA679c6620475032d08626c81E2000fc782722967) |
+
+Full addresses and every deploy transaction: [`deployments/testnet.json`](deployments/testnet.json).
+
+### The full loop, on chain
+
+Two orders, one each way, both attested FAST. Each row is one order, from the user's `Open` on the origin to the
+solver being paid there.
+
+| Direction | Open | Fill | React (Lasna) | Attest callback | Solver paid | Fill → attest | Fill → paid |
+|---|---|---|---|---|---|---|---|
+| Base → Unichain | [Base](https://sepolia.basescan.org/tx/0x9eeef3dc8d96c127585228f8c54b6409701b99ddae51b2e7ad779357d723d2a5) | [Unichain](https://sepolia.uniscan.xyz/tx/0xebb10503736657952f42fae8618f064e36c663c50b1467181ea05b8fdf7d55be) | [Lasna](https://lasna.reactscan.net/tx/0x35d98af9b5852aa7e8dab7cce6559ae36933375803d3ef4f019bc82d2fb93bac) | [Base](https://sepolia.basescan.org/tx/0x0dc5e8471234be8be92585f30975e31f77d1316f4117766e0b15379031c41087) | [Base](https://sepolia.basescan.org/tx/0x9ff9d4409125d9c8e7fe96a01ef13899e1335e5692d3d6d79f7711c67f61e242) | **1 s** | 6.8 s |
+| Unichain → Base | [Unichain](https://sepolia.uniscan.xyz/tx/0xa55c15b64a8bafae0fe1e8a8eaf1a27d0f305b324c1844f9acd4d29ca1848db7) | [Base](https://sepolia.basescan.org/tx/0x3d16b8132018ef4418dd11aac3c3cd18225efc1820ebe062bf4159e6ffe4c80c) | [Lasna](https://lasna.reactscan.net/tx/0x1abfe67e12f9ccf6a42e6616f7108325c556925492afb800866d0f1ba1766da3) | [Unichain](https://sepolia.uniscan.xyz/tx/0x8d34d98aecaddfcf2dac333d5466c066268d739832023383c6249a08b716a706) | [Unichain](https://sepolia.uniscan.xyz/tx/0x073c22495dc8d0384377847e3a05812df565bc5d76fdcb2c36396b81431bec5a) | **2 s** | 10.4 s |
+
+*Fill → attest* is the difference between the block timestamps of the destination `OutputFilled` and the origin
+`attest`. *Fill → paid* is wall clock from the fill to `finalise()`, measured by [`harness/src/loop.ts`](harness/src/loop.ts).
+Two orders is a first sample, not a distribution; a 50-order run per direction is next (see [Latency](#latency)).
 
 ## How it works
 
