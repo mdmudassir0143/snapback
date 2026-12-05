@@ -1,0 +1,32 @@
+[profile.default]
+src = "src"
+out = "out"
+libs = ["lib"]
+test = "test"
+script = "script"
+solc_version = "0.8.30"
+# OIF is built with via-IR; keep the same pipeline so our differential tests use identical bytecode semantics.
+via_ir = true
+optimizer = true
+optimizer_runs = 200 # keeps SnapbackReactive well under the 24 KB limit (19.0 KB)
+# Lasna accepts Cancun opcodes (MCOPY/TSTORE), verified with an eth_call probe on 2026-12-01.
+evm_version = "cancun"
+fuzz.runs = 512
+
+remappings = [
+    "forge-std/=lib/forge-std/src/",
+    "@reactive/=lib/reactive-lib-omni/",
+    "oif/=lib/oif-contracts/src/",
+    "openzeppelin/=lib/oif-contracts/lib/openzeppelin-contracts/contracts/",
+    "permit2/=lib/oif-contracts/lib/permit2/",
+]
+
+[rpc_endpoints]
+lasna = "https://lasna-rpc.rnk.dev/"
+base_sepolia = "${BASE_SEPOLIA_RPC}"
+unichain_sepolia = "${UNICHAIN_SEPOLIA_RPC}"
+
+[fmt]
+sort_imports = true
+bracket_spacing = true
+tab_width = 4

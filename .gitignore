@@ -1,0 +1,21 @@
+.DS_Store
+node_modules/
+.env
+*.env
+contracts/out/
+contracts/cache/
+contracts/broadcast/*/31337/
+harness/node_modules/
+# local devnet: state, runs and reports are throwaway (testnet ones are evidence and are committed)
+.devnet/
+deployments/local.json
+harness/runs/local/
+reports/latency-local.*
+.superpowers/
+
+# web app
+web/.next/
+web/out/
+web/node_modules/
+web/src/generated/
+web/tsconfig.tsbuildinfo
