@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="72" height="72" fill="none" role="img" aria-label="Snapback">
+  <style>.ink{stroke:#0a0c0f}@media (prefers-color-scheme:dark){.ink{stroke:#edeef0}}</style>
+  <path class="ink" d="M3 8h13.5a4.5 4.5 0 0 1 0 9H8" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M11 13.5 7.5 17l3.5 3.5" stroke="#3fb984" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
