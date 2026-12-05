@@ -1,0 +1,24 @@
+{
+  "name": "snapback-harness",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "loop": "tsx src/loop.ts",
+    "typecheck": "tsc --noEmit",
+    "refund": "tsx src/refund.ts",
+    "report": "tsx src/report.ts",
+    "emulator": "tsx src/emulator.ts",
+    "scenario": "tsx src/scenario.ts",
+    "solver": "tsx src/solver.ts",
+    "open": "tsx src/open.ts"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "viem": "^2.21.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}
