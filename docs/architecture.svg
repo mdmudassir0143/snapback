@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 530" role="img" aria-label="Snapback architecture. A user opens an OIF order on the origin chain; Reactive Lasna sees the Open; a solver fills on the destination chain; Reactive sees the OutputFilled, checks it against the order and the solver's bond, and calls SnapbackOracle on the origin with an attestation; the solver finalises and the escrow pays it. Bond state and withdrawal requests flow from the vault to Reactive, which answers with withdrawal approvals and auto-refunds.">
+  <style>
+    svg { color: #17202a; font-family: "Public Sans", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .col { fill: #f4f6f8; stroke: #d3d9df; }
+    .box { fill: #ffffff; stroke: currentColor; stroke-width: 1.25; }
+    .core { fill: #ffffff; stroke: #1b64be; stroke-width: 2; }
+    .t { fill: currentColor; font-size: 13px; }
+    .b { font-weight: 600; }
+    .s { fill: #5a6672; font-size: 11px; }
+    .h { fill: currentColor; font-size: 14px; font-weight: 600; }
+    .hot { stroke: #1b64be; stroke-width: 2; fill: none; }
+    .hotl { fill: #1b64be; font-size: 12px; font-weight: 600; }
+    .dim { stroke: #5a6672; stroke-width: 1.5; stroke-dasharray: 5 4; fill: none; }
+    .diml { fill: #5a6672; font-size: 11px; }
+    .ah { fill: #1b64be; }
+    .ad { fill: #5a6672; }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #e8e8e8; }
+      .col { fill: #1f2226; stroke: #3a3d40; }
+      .box { fill: #2a2d31; }
+      .core { fill: #2a2d31; stroke: #6aabf1; }
+      .s, .diml { fill: #a0a8b0; }
+      .hot { stroke: #6aabf1; }
+      .hotl, .ah { fill: #6aabf1; }
+      .dim { stroke: #a0a8b0; }
+      .ad { fill: #a0a8b0; }
+    }
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker>
+    <marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ad"/></marker>
+  </defs>
+
+  <!-- columns -->
+  <rect class="col" x="20" y="36" width="290" height="446" rx="8"/>
+  <rect class="col" x="400" y="36" width="220" height="446" rx="8"/>
+  <rect class="col" x="710" y="36" width="230" height="446" rx="8"/>
+  <text class="h" x="36" y="26">Origin chain</text>
+  <text class="s" x="132" y="26">Base Sepolia or Unichain Sepolia</text>
+  <text class="h" x="416" y="26">Reactive Lasna</text>
+  <text class="h" x="726" y="26">Destination chain</text>
+  <text class="s" x="854" y="26">the other one</text>
+
+  <!-- origin -->
+  <rect class="box" x="40" y="62" width="110" height="38" rx="5"/>
+  <text class="t b" x="95" y="86" text-anchor="middle">User</text>
+  <rect class="box" x="180" y="62" width="110" height="38" rx="5"/>
+  <text class="t b" x="235" y="86" text-anchor="middle">Solver</text>
+
+  <rect class="box" x="40" y="150" width="250" height="52" rx="5"/>
+  <text class="t b" x="165" y="172" text-anchor="middle">InputSettlerEscrow</text>
+  <text class="s" x="165" y="190" text-anchor="middle">OIF, unmodified: holds the user's funds</text>
+
+  <rect class="box" x="40" y="276" width="250" height="52" rx="5"/>
+  <text class="t b" x="165" y="298" text-anchor="middle">SnapbackOracle</text>
+  <text class="s" x="165" y="316" text-anchor="middle">OIF input oracle, Reactive callback target</text>
+
+  <rect class="box" x="40" y="410" width="250" height="52" rx="5"/>
+  <text class="t b" x="165" y="432" text-anchor="middle">SolverBondVault</text>
+  <text class="s" x="165" y="450" text-anchor="middle">solver bonds, two-step withdrawals</text>
+
+  <!-- reactive -->
+  <rect class="core" x="420" y="140" width="180" height="322" rx="6"/>
+  <text class="t b" x="510" y="164" text-anchor="middle">SnapbackReactive</text>
+  <text class="s" x="434" y="200">matches the fill to the order</text>
+  <text class="s" x="434" y="216">and its exact output</text>
+  <text class="s" x="434" y="246">credit = bond − exposure</text>
+  <text class="s" x="434" y="276">covered: attest now (FAST)</text>
+  <text class="s" x="434" y="292">otherwise: queue (SAFE)</text>
+  <text class="s" x="434" y="372">Cron10: SAFE releases,</text>
+  <text class="s" x="434" y="388">exposure maturity, approvals</text>
+  <text class="s" x="434" y="414">Cron100: refunds of expired,</text>
+  <text class="s" x="434" y="430">never-filled orders</text>
+
+  <!-- destination -->
+  <rect class="box" x="760" y="62" width="130" height="38" rx="5"/>
+  <text class="t b" x="825" y="86" text-anchor="middle">Solver</text>
+  <rect class="box" x="730" y="150" width="190" height="52" rx="5"/>
+  <text class="t b" x="825" y="172" text-anchor="middle">OutputSettlerSimple</text>
+  <text class="s" x="825" y="190" text-anchor="middle">OIF, unmodified</text>
+
+  <!-- settlement path -->
+  <line class="hot" x1="95" y1="100" x2="95" y2="148" marker-end="url(#ah)"/>
+  <text class="hotl" x="103" y="129">1 open</text>
+
+  <line class="hot" x1="290" y1="166" x2="418" y2="166" marker-end="url(#ah)"/>
+  <text class="hotl" x="354" y="158" text-anchor="middle">2 Open log</text>
+
+  <line class="hot" x1="825" y1="100" x2="825" y2="148" marker-end="url(#ah)"/>
+  <text class="hotl" x="833" y="129">3 fill</text>
+
+  <line class="hot" x1="730" y1="186" x2="602" y2="186" marker-end="url(#ah)"/>
+  <text class="hotl" x="665" y="178" text-anchor="middle">4 OutputFilled</text>
+
+  <line class="hot" x1="420" y1="292" x2="292" y2="292" marker-end="url(#ah)"/>
+  <text class="hotl" x="356" y="284" text-anchor="middle">5 attest()</text>
+  <text class="diml" x="356" y="310" text-anchor="middle">callback, ~seconds</text>
+
+  <line class="hot" x1="235" y1="100" x2="235" y2="148" marker-end="url(#ah)"/>
+  <text class="hotl" x="243" y="129">6 finalise</text>
+  <line class="hot" x1="165" y1="202" x2="165" y2="274" marker-end="url(#ah)"/>
+  <text class="hotl" x="173" y="236">checks proof,</text>
+  <text class="hotl" x="173" y="251">pays solver</text>
+
+  <!-- bond and refund lifecycle -->
+  <line class="dim" x1="290" y1="428" x2="418" y2="428" marker-end="url(#ad)"/>
+  <text class="diml" x="354" y="420" text-anchor="middle">BondState,</text>
+  <text class="diml" x="354" y="444" text-anchor="middle">WithdrawRequested</text>
+
+  <line class="dim" x1="420" y1="350" x2="292" y2="320" marker-end="url(#ad)"/>
+  <text class="diml" x="356" y="368" text-anchor="middle">refund(),</text>
+  <text class="diml" x="356" y="382" text-anchor="middle">approveWithdraw()</text>
+  <line class="dim" x1="165" y1="328" x2="165" y2="408" marker-end="url(#ad)"/>
+  <text class="diml" x="173" y="364">approves</text>
+  <text class="diml" x="173" y="378">withdrawals</text>
+
+  <!-- legend -->
+  <line class="hot" x1="20" y1="510" x2="52" y2="510"/>
+  <text class="t" x="60" y="514" font-size="12">settlement path, in order</text>
+  <line class="dim" x1="250" y1="510" x2="282" y2="510"/>
+  <text class="t" x="290" y="514" font-size="12">bond and refund lifecycle</text>
+</svg>
