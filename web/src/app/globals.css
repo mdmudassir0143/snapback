@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+/* Snapback: dark, product-led. Colour carries meaning only: mint = settled (money arrived), amber = waiting (money
+   locked or queued). Primary actions are white. Radii are tight (fintech/dev tool). */
+:root {
+  color-scheme: dark;
+  --paper: #0a0c0f;          /* page ground */
+  --paper-2: #0d1014;        /* alternate section ground */
+  --surface: #12161b;        /* panels */
+  --surface-2: #181d24;      /* raised / hover */
+  --ink: #edeef0;            /* text */
+  --ink-2: #a3a9b2;          /* secondary text, 8.3:1 on paper */
+  --ink-3: #6f7680;          /* tertiary: meta only */
+  --rule: rgb(255 255 255 / 0.08);
+  --rule-2: rgb(255 255 255 / 0.14);
+  --settled: #5fd4a0;
+  --settled-soft: rgb(95 212 160 / 0.12);
+  --waiting: #f0b35a;
+  --waiting-soft: rgb(240 179 90 / 0.12);
+  --error: #f2867d;
+  --on-settled: #04140c;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-rule: var(--rule);
+  --color-rule-2: var(--rule-2);
+  --color-settled: var(--settled);
+  --color-settled-soft: var(--settled-soft);
+  --color-waiting: var(--waiting);
+  --color-waiting-soft: var(--waiting-soft);
+  --color-error: var(--error);
+  --color-on-settled: var(--on-settled);
+  --font-sans: var(--font-instrument), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+html { background: var(--paper); color: var(--ink); scrollbar-color: #2a3038 var(--paper); }
+body {
+  font-family: var(--font-instrument), system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  caret-color: var(--settled);
+}
+h1, h2, h3 { text-wrap: balance; font-stretch: 92%; }
+p { text-wrap: pretty; }
+.tnum, td, dd, input { font-variant-numeric: tabular-nums; }
+::selection { background: rgb(95 212 160 / 0.28); color: #fff; }
+:focus-visible { outline: 2px solid var(--settled); outline-offset: 2px; border-radius: 4px; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #262c34; border-radius: 10px; border: 2px solid var(--paper); }
+::-webkit-scrollbar-track { background: transparent; }
+a { text-underline-offset: 3px; }
+
+/* The one entrance: hero parts arrive once, staggered, from an already-legible state. */
+@keyframes enter { from { opacity: 0; transform: translateY(10px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+.enter { animation: enter 700ms var(--ease-out) both; }
+@keyframes busy { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+@keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rise { from { opacity: 0; transform: translate(-50%, calc(-50% + 8px)) scale(.98); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; transition-duration: 0.01ms !important; }
+}
